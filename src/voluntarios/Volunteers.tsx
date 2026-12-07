@@ -1,7 +1,7 @@
 import { FormEvent, ReactNode, useEffect, useState } from "react";
 
 // URL do app da Web do Google Apps Script que grava a planilha e devolve o link do grupo.
-const ENDPOINT = "";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbySDsYNvFUupuz6AL9FGEwUN48Apqvljo5v0QR8xJ9cZdaKjeYqpPqu73vm4ECEhYOOnQ/exec";
 
 const TEAMS = [
   "Estacionamento",
