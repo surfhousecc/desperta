@@ -86,8 +86,8 @@ export const Frame = (): JSX.Element => {
   const handleSaveToCalendar = () => {
     const event = {
       title: "Acordar cedo para ir ao DESPERTA ☀️",
-      start: new Date("2026-03-21T04:30:00"),
-      end: new Date("2026-03-21T07:30:00"),
+      start: new Date("2027-01-24T04:30:00"),
+      end: new Date("2027-01-24T07:30:00"),
       location: "Av. Pequeno Príncipe 3348, Florianópolis SC, Brazil",
       details: "Um Encontro com Deus ao Nascer do Sol"
     };
@@ -178,7 +178,7 @@ export const Frame = (): JSX.Element => {
               <span className="text-3xl"> ao Desperta</span>
             </div>
             <div className="[font-family:'Raleway',Helvetica] font-small text-[#6d4c30] text-2xl">
-              21 MAR 2026 - PRAIA DO CAMPECHE
+              24 JAN 2027 - PRAIA DO CAMPECHE
             </div>
           </div>
 
@@ -190,7 +190,7 @@ export const Frame = (): JSX.Element => {
                   <span className="text-5xl"> ao Desperta</span>
                 </div>
                 <div className="[font-family:'Raleway',Helvetica] font-small text-[#6d4c30] text-3xl">
-                 21 MAR 2026 - PRAIA DO CAMPECHE
+                 24 JAN 2027 - PRAIA DO CAMPECHE
                 </div>
               </div>
               <p>
