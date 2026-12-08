@@ -5,7 +5,6 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbySDsYNvFUupuz6AL9FGEw
 
 const TEAMS = [
   "Estacionamento",
-  "Mídia",
   "Recepção",
   "Loja",
   "Arrecadação",
@@ -13,8 +12,12 @@ const TEAMS = [
   "Intercessão",
   "Limpeza da praia",
   "Restinga",
-  "Som",
 ];
+
+const DESCRIPTIONS: Record<string, string> = {
+  "Recepção":
+    "Recebe os participantes, indica onde sentar e tira dúvidas, como onde ficam o banheiro, a loja da igreja e as camisetas.",
+};
 
 const button =
   "w-full bg-[#c2410c] px-6 py-4 text-base font-bold text-white transition-colors hover:bg-[#9a3412] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1917] disabled:cursor-not-allowed disabled:opacity-50";
@@ -176,12 +179,14 @@ export const Volunteers = (): JSX.Element => {
                 <legend className="mb-2 text-base font-bold">Equipe</legend>
                 <div className="grid grid-cols-2 gap-2">
                   {TEAMS.map((option) => (
-                    <label key={option} className={`flex cursor-pointer items-center justify-center border px-3 py-3 text-center text-base font-medium transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#1c1917] ${team === option ? "border-[#c2410c] bg-[#c2410c] text-white" : "border-[#d6d3d1] bg-white text-[#1c1917] hover:border-[#c2410c]"}`}>
+                    <label key={option} className={`flex cursor-pointer flex-col items-center justify-center border px-3 py-3 text-center text-base font-medium transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#1c1917] ${team === option ? "border-[#c2410c] bg-[#c2410c] text-white" : "border-[#d6d3d1] bg-white text-[#1c1917] hover:border-[#c2410c]"}`}>
                       <input type="radio" name="team" className="sr-only" required value={option} checked={team === option} onChange={() => setTeam(option)} />
                       {option}
+                      {option === "Estacionamento" && <span className="text-xs font-bold uppercase tracking-wide">Apenas homens</span>}
                     </label>
                   ))}
                 </div>
+                <p aria-live="polite" className="text-base">{DESCRIPTIONS[team]}</p>
               </fieldset>
               <p className="border-l-2 border-[#c2410c] bg-[#faf9f7] p-4 text-base">
                 A escolha não garante que você permanecerá nessa equipe. A liderança do evento pode fazer ajustes
