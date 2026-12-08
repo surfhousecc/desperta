@@ -1,4 +1,4 @@
-import { FormEvent, ReactNode, useEffect, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 
 // URL do app da Web do Google Apps Script que grava a planilha e devolve o link do grupo.
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbySDsYNvFUupuz6AL9FGEwUN48Apqvljo5v0QR8xJ9cZdaKjeYqpPqu73vm4ECEhYOOnQ/exec";
@@ -8,7 +8,6 @@ const TEAMS = [
   "Recepção",
   "Loja",
   "Arrecadação",
-  "Intercessão",
   "Limpeza da praia",
   "Restinga",
 ];
@@ -19,7 +18,6 @@ const DESCRIPTIONS: Record<string, string> = {
   "Loja": "Monta a loja, atende os participantes e vende camisetas e produtos.",
   "Arrecadação":
     "Fica com as maquininhas de cartão e recebe as contribuições em um momento específico do Desperta.",
-  "Intercessão": "Ora pelo evento, pela equipe e pelos participantes.",
   "Limpeza da praia":
     "Começa à meia-noite junto com toda a equipe e auxilia na recepção ou na restinga, conforme a organização decidir no dia. Depois do evento, faz a limpeza da praia, recolhendo lixo, resíduos e parte do material da organização.",
   "Restinga":
@@ -27,6 +25,15 @@ const DESCRIPTIONS: Record<string, string> = {
   "Recepção":
     "Recebe os participantes, indica onde sentar e tira dúvidas, como onde ficam o banheiro, a loja da igreja e as camisetas.",
 };
+
+const SIZES = ["PP", "P", "M", "G", "GG"];
+const SHIRT_PHOTOS = [
+  "Voluntário da equipe ajoelhado na areia, com a camiseta escrito Staff nas costas",
+  "Voluntária cantando com a mão levantada, usando a camiseta do Desperta",
+  "Participante de boné e moletom do Desperta com as mãos levantadas",
+  "Voluntário de costas com os braços erguidos e a camiseta Staff",
+  "Três voluntárias sorrindo com a camiseta do Desperta",
+];
 
 const button =
   "w-full bg-[#c2410c] px-6 py-4 text-base font-bold text-white transition-colors hover:bg-[#9a3412] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c1917] disabled:cursor-not-allowed disabled:opacity-50";
@@ -44,9 +51,48 @@ const Step = ({ title, photo, alt, children }: { title: string; photo?: string; 
   </section>
 );
 
+const Carousel = () => {
+  const track = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const go = (next: number) => {
+    const el = track.current;
+    if (el) el.scrollTo({ left: el.clientWidth * ((next + SHIRT_PHOTOS.length) % SHIRT_PHOTOS.length), behavior: "smooth" });
+  };
+  const arrow = "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-white/90 text-2xl text-[#1c1917] hover:bg-white";
+
+  return (
+    <div role="region" aria-roledescription="carrossel" aria-label="Fotos da camiseta">
+      <div className="relative">
+        <div
+          ref={track}
+          onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {SHIRT_PHOTOS.map((alt, i) => (
+            <img key={alt} src={`/img/camiseta-${i + 1}.jpg`} alt={alt} className="aspect-[4/5] w-full shrink-0 snap-center bg-[#e7e5e4] object-cover" />
+          ))}
+        </div>
+        <button type="button" aria-label="Foto anterior" className={`${arrow} left-2`} onClick={() => go(index - 1)}>‹</button>
+        <button type="button" aria-label="Próxima foto" className={`${arrow} right-2`} onClick={() => go(index + 1)}>›</button>
+      </div>
+      <div className="mt-3 flex justify-center gap-2" aria-hidden="true">
+        {SHIRT_PHOTOS.map((alt, i) => (
+          <span key={alt} className={`h-2 w-2 rounded-full ${i === index ? "bg-[#c2410c]" : "bg-[#d6d3d1]"}`} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const choice = (selected: boolean) =>
+  `flex cursor-pointer items-center justify-center border px-3 py-3 text-center text-base font-medium transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#1c1917] ${selected ? "border-[#c2410c] bg-[#c2410c] text-white" : "border-[#d6d3d1] bg-white text-[#1c1917] hover:border-[#c2410c]"}`;
+
 export const Volunteers = (): JSX.Element => {
   const [step, setStep] = useState(0);
   const [team, setTeam] = useState("");
+  const [hasShirt, setHasShirt] = useState(false);
+  const [model, setModel] = useState("");
+  const [size, setSize] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [sending, setSending] = useState(false);
@@ -75,7 +121,15 @@ export const Volunteers = (): JSX.Element => {
       const response = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ name, phone, team, confirmed: true }),
+        body: JSON.stringify({
+          name,
+          phone,
+          team,
+          confirmed: true,
+          hasShirt,
+          model: hasShirt ? "" : model,
+          size: hasShirt ? "" : size,
+        }),
       });
       const data = await response.json();
       if (!data.ok) throw new Error(data.error);
@@ -160,17 +214,59 @@ export const Volunteers = (): JSX.Element => {
 
         {step === 3 && (
           <Step title="Sua camiseta de voluntário">
+            <Carousel />
             <p>Todo voluntário precisa estar com a camiseta do Desperta.</p>
             <p>
               Já participou ou conhece quem participou? Pode usar a que conseguir. Se não, você adquire a sua por{" "}
               <strong>R$ 80</strong>.
             </p>
-            <button type="button" className={button} onClick={() => setStep(4)}>
-              Estou ciente
-            </button>
-            <button type="button" className={quiet} onClick={() => setStep(DECLINED)}>
-              Ainda não consigo assumir
-            </button>
+            <p className="border-l-2 border-[#c2410c] bg-[#faf9f7] p-4 text-base">
+              A camiseta é de <strong>algodão</strong> e tem modelagem <strong>ligeiramente oversized</strong>.
+            </p>
+            <form
+              className="space-y-5"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setStep(4);
+              }}
+            >
+              <label className="flex cursor-pointer items-center gap-3 text-base font-medium">
+                <input type="checkbox" className="h-5 w-5 accent-[#c2410c]" checked={hasShirt} onChange={(e) => setHasShirt(e.target.checked)} />
+                Já tenho a camiseta (ou vou conseguir uma)
+              </label>
+              {!hasShirt && (
+                <>
+                  <fieldset>
+                    <legend className="mb-2 text-base font-bold">Modelo</legend>
+                    <div className="grid grid-cols-2 gap-2">
+                      {["Masculino", "Feminino"].map((option) => (
+                        <label key={option} className={choice(model === option)}>
+                          <input type="radio" name="model" className="sr-only" required value={option} checked={model === option} onChange={() => setModel(option)} />
+                          {option}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                  <fieldset>
+                    <legend className="mb-2 text-base font-bold">Tamanho</legend>
+                    <div className="grid grid-cols-5 gap-2">
+                      {SIZES.map((option) => (
+                        <label key={option} className={choice(size === option)}>
+                          <input type="radio" name="size" className="sr-only" required value={option} checked={size === option} onChange={() => setSize(option)} />
+                          {option}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                </>
+              )}
+              <button type="submit" className={button}>
+                Estou ciente
+              </button>
+              <button type="button" className={quiet} onClick={() => setStep(DECLINED)}>
+                Ainda não consigo assumir
+              </button>
+            </form>
           </Step>
         )}
 
