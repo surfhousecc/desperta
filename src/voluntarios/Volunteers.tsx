@@ -21,7 +21,7 @@ const DESCRIPTIONS: Record<string, string> = {
     "Fica com as maquininhas de cartão e recebe as contribuições em um momento específico do Desperta.",
   "Intercessão": "Ora pelo evento, pela equipe e pelos participantes.",
   "Limpeza da praia":
-    "Trabalha na limpeza apenas no final do evento, recolhendo lixo, resíduos e parte do material da organização. Durante o evento, pode auxiliar em outras áreas, como a recepção, que precisa de muito mais pessoas.",
+    "Começa à meia-noite junto com toda a equipe e auxilia na recepção ou na restinga, conforme a organização decidir no dia. Depois do evento, faz a limpeza da praia, recolhendo lixo, resíduos e parte do material da organização.",
   "Restinga":
     "Delimita com estacas de madeira e fita zebrada toda a restinga, a área de preservação ambiental da beira da praia, e garante que ninguém ultrapasse essas barreiras antes, durante e depois do evento.",
   "Recepção":
@@ -36,8 +36,9 @@ const DECLINED = 6;
 const field =
   "w-full border border-[#d6d3d1] bg-white px-4 py-3 text-base text-[#1c1917] focus:border-[#c2410c] focus:outline-none focus:ring-1 focus:ring-[#c2410c]";
 
-const Step = ({ title, children }: { title: string; children: ReactNode }) => (
+const Step = ({ title, photo, alt, children }: { title: string; photo?: string; alt?: string; children: ReactNode }) => (
   <section className="animate-fade-up space-y-5">
+    {photo && <img src={`/img/${photo}.jpg`} alt={alt} className="aspect-[3/2] w-full bg-[#e7e5e4] object-cover" />}
     <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#1c1917]">{title}</h2>
     {children}
   </section>
@@ -112,7 +113,7 @@ export const Volunteers = (): JSX.Element => {
         )}
 
         {step === 0 && (
-          <Step title="Antes do sol nascer, alguém já está servindo">
+          <Step title="Antes do sol nascer, alguém já está servindo" photo="vol-oracao" alt="Participantes de mãos dadas orando na praia durante o Desperta">
             <p>O Desperta é um encontro com Deus ao nascer do sol. Para que ele aconteça, uma equipe passa a madrugada preparando tudo.</p>
             <p>Se você quer fazer parte dela, leia com calma os próximos passos. Leva cerca de 2 minutos.</p>
             <button type="button" className={button} onClick={() => setStep(1)}>
@@ -122,7 +123,7 @@ export const Volunteers = (): JSX.Element => {
         )}
 
         {step === 1 && (
-          <Step title="Um compromisso diante de Deus">
+          <Step title="Um compromisso diante de Deus" photo="vol-compromisso" alt="Duas pessoas orando em pé diante do mar ao amanhecer">
             <p>Ser voluntário no Desperta não é preencher uma vaga. É um compromisso que você assume diante de Deus.</p>
             <p>
               Não precisamos, e não queremos, quem venha apenas <strong>ajudar</strong>. Queremos quem venha{" "}
@@ -141,7 +142,7 @@ export const Volunteers = (): JSX.Element => {
         )}
 
         {step === 2 && (
-          <Step title="Será uma noite em claro">
+          <Step title="Será uma noite em claro" photo="vol-madrugada" alt="Louvor na beira do mar com o céu ainda escuro">
             <ul className="divide-y divide-[#e7e5e4] border-y border-[#e7e5e4] [&>li]:py-4">
               <li><strong>Meia-noite de sábado para domingo (00h de 24/01):</strong> começa a organização.</li>
               <li><strong>Domingo, 4h30:</strong> começa o evento.</li>
@@ -211,7 +212,7 @@ export const Volunteers = (): JSX.Element => {
         )}
 
         {step === DONE && (
-          <Step title="Que alegria servir com você!">
+          <Step title="Que alegria servir com você!" photo="vol-confirmado" alt="Pessoas com as mãos levantadas vendo o sol nascer">
             <p>Sua inscrição para a equipe <strong>{team}</strong> foi registrada.</p>
             <p><strong>Falta um passo:</strong> entre no grupo da sua equipe. É por lá que chegam as orientações.</p>
             {groupLink ? (
