@@ -27,6 +27,7 @@ type Media = { photo: string; alt: string } | { video: string; alt: string };
 
 // ilustrações por equipe; as que faltam ainda serão enviadas
 const TEAM_MEDIA: Record<string, Media[]> = {
+  "Estacionamento": [{ video: "equipe-estacionamento", alt: "Carros estacionados enquanto os participantes seguem pela passarela em direção à praia" }],
   "Restinga": [
     { photo: "equipe-restinga", alt: "Multidão na praia ao nascer do sol, atrás da fita zebrada, com um voluntário Staff observando" },
     { video: "equipe-restinga", alt: "Montagem da estrutura na praia durante a madrugada, com a área isolada por fita zebrada" },
