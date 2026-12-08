@@ -7,7 +7,6 @@ const TEAMS = [
   "Estacionamento",
   "Recepção",
   "Loja",
-  "Arrecadação",
   "Limpeza da praia",
   "Restinga",
 ];
@@ -16,14 +15,23 @@ const DESCRIPTIONS: Record<string, string> = {
   "Estacionamento":
     "Indica onde ficam os estacionamentos privados e onde é permitido estacionar, e não deixa ninguém parar em locais proibidos, como na frente de garagens.",
   "Loja": "Monta a loja, atende os participantes e vende camisetas e produtos.",
-  "Arrecadação":
-    "Fica com as maquininhas de cartão e recebe as contribuições em um momento específico do Desperta.",
   "Limpeza da praia":
     "Começa à meia-noite junto com toda a equipe e auxilia na recepção ou na restinga, conforme a organização decidir no dia. Depois do evento, faz a limpeza da praia, recolhendo lixo, resíduos e parte do material da organização.",
   "Restinga":
     "Delimita com estacas de madeira e fita zebrada toda a restinga, a área de preservação ambiental da beira da praia, e garante que ninguém ultrapasse essas barreiras antes, durante e depois do evento.",
   "Recepção":
     "Recebe os participantes, indica onde sentar e tira dúvidas, como onde ficam o banheiro, a loja da igreja e as camisetas.",
+};
+
+type Media = { photo: string; alt: string } | { video: string; alt: string };
+
+// ilustrações por equipe; as que faltam ainda serão enviadas
+const TEAM_MEDIA: Record<string, Media[]> = {
+  "Restinga": [
+    { photo: "equipe-restinga", alt: "Multidão na praia ao nascer do sol, atrás da fita zebrada, com um voluntário Staff observando" },
+    { video: "equipe-restinga", alt: "Montagem da estrutura na praia durante a madrugada, com a área isolada por fita zebrada" },
+  ],
+  "Limpeza da praia": [{ video: "equipe-limpeza", alt: "Sacos de lixo recolhidos na carroceria de um caminhão, na beira da praia" }],
 };
 
 const SIZES = ["PP", "P", "M", "G", "GG"];
@@ -218,7 +226,7 @@ export const Volunteers = (): JSX.Element => {
             <p>Todo voluntário precisa estar com a camiseta do Desperta.</p>
             <p>
               Já participou ou conhece quem participou? Pode usar a que conseguir. Se não, você adquire a sua por{" "}
-              <strong>R$ 80</strong>.
+              <strong>R$ 60</strong>.
             </p>
             <p className="border-l-2 border-[#c2410c] bg-[#faf9f7] p-4 text-base">
               A camiseta é de <strong>algodão</strong> e tem modelagem <strong>ligeiramente oversized</strong>.
@@ -293,6 +301,24 @@ export const Volunteers = (): JSX.Element => {
                   ))}
                 </div>
                 <p aria-live="polite" className="text-base">{DESCRIPTIONS[team]}</p>
+                {TEAM_MEDIA[team]?.map((media) =>
+                  "video" in media ? (
+                    <video
+                      key={media.video}
+                      src={`/video/${media.video}.mp4`}
+                      poster={`/img/${media.video}-capa.jpg`}
+                      aria-label={media.alt}
+                      className="aspect-[9/16] w-full bg-[#1c1917] object-cover"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      controls
+                    />
+                  ) : (
+                    <img key={media.photo} src={`/img/${media.photo}.jpg`} alt={media.alt} className="w-full bg-[#e7e5e4]" />
+                  ),
+                )}
               </fieldset>
               <p className="border-l-2 border-[#c2410c] bg-[#faf9f7] p-4 text-base">
                 A escolha não garante que você permanecerá nessa equipe. A liderança do evento pode fazer ajustes
