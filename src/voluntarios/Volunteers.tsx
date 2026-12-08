@@ -8,13 +8,18 @@ const TEAMS = [
   "Recepção",
   "Loja",
   "Arrecadação",
-  "Produção",
   "Intercessão",
   "Limpeza da praia",
   "Restinga",
 ];
 
 const DESCRIPTIONS: Record<string, string> = {
+  "Estacionamento":
+    "Indica onde ficam os estacionamentos privados e onde é permitido estacionar, e não deixa ninguém parar em locais proibidos, como na frente de garagens.",
+  "Loja": "Monta a loja, atende os participantes e vende camisetas e produtos.",
+  "Arrecadação":
+    "Fica com as maquininhas de cartão e recebe as contribuições em um momento específico do Desperta.",
+  "Intercessão": "Ora pelo evento, pela equipe e pelos participantes.",
   "Recepção":
     "Recebe os participantes, indica onde sentar e tira dúvidas, como onde ficam o banheiro, a loja da igreja e as camisetas.",
 };
