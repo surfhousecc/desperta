@@ -20,6 +20,10 @@ const DESCRIPTIONS: Record<string, string> = {
   "Arrecadação":
     "Fica com as maquininhas de cartão e recebe as contribuições em um momento específico do Desperta.",
   "Intercessão": "Ora pelo evento, pela equipe e pelos participantes.",
+  "Limpeza da praia":
+    "Trabalha na limpeza apenas no final do evento, recolhendo lixo, resíduos e parte do material da organização. Durante o evento, pode auxiliar em outras áreas, como a recepção, que precisa de muito mais pessoas.",
+  "Restinga":
+    "Delimita com estacas de madeira e fita zebrada toda a restinga, a área de preservação ambiental da beira da praia, e garante que ninguém ultrapasse essas barreiras antes, durante e depois do evento.",
   "Recepção":
     "Recebe os participantes, indica onde sentar e tira dúvidas, como onde ficam o banheiro, a loja da igreja e as camisetas.",
 };
