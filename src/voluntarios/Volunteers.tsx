@@ -292,34 +292,45 @@ export const Volunteers = (): JSX.Element => {
               </label>
               <fieldset className="space-y-2">
                 <legend className="mb-2 text-base font-bold">Equipe</legend>
-                <div className="grid grid-cols-2 gap-2">
-                  {TEAMS.map((option) => (
-                    <label key={option} className={`flex cursor-pointer flex-col items-center justify-center border px-3 py-3 text-center text-base font-medium transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#1c1917] ${team === option ? "border-[#c2410c] bg-[#c2410c] text-white" : "border-[#d6d3d1] bg-white text-[#1c1917] hover:border-[#c2410c]"}`}>
-                      <input type="radio" name="team" className="sr-only" required value={option} checked={team === option} onChange={() => setTeam(option)} />
-                      {option}
-                      {option === "Estacionamento" && <span className="text-xs font-bold uppercase tracking-wide">Apenas homens</span>}
-                    </label>
-                  ))}
+                <div className="space-y-2">
+                  {TEAMS.map((option) => {
+                    const selected = team === option;
+                    return (
+                      <label
+                        key={option}
+                        className={`flex cursor-pointer gap-3 border p-3 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#1c1917] ${selected ? "border-[#c2410c] bg-[#fff7ed]" : "border-[#d6d3d1] bg-white hover:border-[#c2410c]"}`}
+                      >
+                        <input type="radio" name="team" className="sr-only" required value={option} checked={selected} onChange={() => setTeam(option)} />
+                        {TEAM_MEDIA[option] && (
+                          <span className="flex shrink-0 flex-col gap-2">
+                            {TEAM_MEDIA[option].map((media) =>
+                              "video" in media ? (
+                                <video
+                                  key={media.video}
+                                  src={`/video/${media.video}.mp4`}
+                                  poster={`/img/${media.video}-capa.jpg`}
+                                  aria-label={media.alt}
+                                  className="h-24 w-24 bg-[#1c1917] object-cover"
+                                  autoPlay
+                                  muted
+                                  loop
+                                  playsInline
+                                />
+                              ) : (
+                                <img key={media.photo} src={`/img/${media.photo}.jpg`} alt={media.alt} className="h-24 w-24 bg-[#e7e5e4] object-cover" />
+                              ),
+                            )}
+                          </span>
+                        )}
+                        <span className="min-w-0 flex-1 space-y-1">
+                          <span className={`block text-base font-bold ${selected ? "text-[#c2410c]" : "text-[#1c1917]"}`}>{option}</span>
+                          {option === "Estacionamento" && <span className="block text-xs font-bold uppercase tracking-wide text-[#57534e]">Apenas homens</span>}
+                          <span className="block text-sm leading-snug text-[#57534e]">{DESCRIPTIONS[option]}</span>
+                        </span>
+                      </label>
+                    );
+                  })}
                 </div>
-                <p aria-live="polite" className="text-base">{DESCRIPTIONS[team]}</p>
-                {TEAM_MEDIA[team]?.map((media) =>
-                  "video" in media ? (
-                    <video
-                      key={media.video}
-                      src={`/video/${media.video}.mp4`}
-                      poster={`/img/${media.video}-capa.jpg`}
-                      aria-label={media.alt}
-                      className="aspect-[9/16] w-full bg-[#1c1917] object-cover"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      controls
-                    />
-                  ) : (
-                    <img key={media.photo} src={`/img/${media.photo}.jpg`} alt={media.alt} className="w-full bg-[#e7e5e4]" />
-                  ),
-                )}
               </fieldset>
               <p className="border-l-2 border-[#c2410c] bg-[#faf9f7] p-4 text-base">
                 A escolha não garante que você permanecerá nessa equipe. A liderança do evento pode fazer ajustes
