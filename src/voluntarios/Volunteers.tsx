@@ -208,12 +208,12 @@ export const Volunteers = (): JSX.Element => {
           <Step title="Será uma noite em claro" photo="vol-madrugada" alt="Louvor na beira do mar com o céu ainda escuro">
             <ul className="divide-y divide-[#e7e5e4] border-y border-[#e7e5e4] [&>li]:py-4">
               <li><strong>Meia-noite de sábado para domingo (00h de 24/01):</strong> começa a organização.</li>
-              <li><strong>Domingo, 4h30:</strong> começa o evento.</li>
+              <li><strong>Domingo, 4h:</strong> começa o evento.</li>
             </ul>
             <p>Você vai virar a noite trabalhando e continuar servindo durante o encontro.</p>
             <p>Só avance se estiver disposto a encarar essa missão até o fim.</p>
             <button type="button" className={button} onClick={() => setStep(3)}>
-              Eu confirmo: vou virar a noite
+              Estou ciente
             </button>
             <button type="button" className={quiet} onClick={() => setStep(DECLINED)}>
               Ainda não consigo assumir
@@ -224,10 +224,10 @@ export const Volunteers = (): JSX.Element => {
         {step === 3 && (
           <Step title="Sua camiseta de voluntário">
             <Carousel />
-            <p>Todo voluntário precisa estar com a camiseta do Desperta.</p>
+            <p>É indispensável que todos os voluntários estejam usando a camiseta staff do Desperta, para que possam ser facilmente identificados.</p>
             <p>
-              Já participou ou conhece quem participou? Pode usar a que conseguir. Se não, você adquire a sua por{" "}
-              <strong>R$ 60</strong>.
+              Já participou de alguma edição ou conhece alguém que já participou e possa te emprestar a camiseta? Pode usar sem problema.
+              Caso não consiga uma emprestada, você pode adquirir a sua por <strong>R$ 60</strong>.
             </p>
             <p className="border-l-2 border-[#c2410c] bg-[#faf9f7] p-4 text-base">
               A camiseta é de <strong>algodão</strong> e tem modelagem <strong>ligeiramente oversized</strong>.
