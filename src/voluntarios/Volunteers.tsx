@@ -50,9 +50,9 @@ const DECLINED = 6;
 const field =
   "w-full border border-[#d6d3d1] bg-white px-4 py-3 text-base text-[#1c1917] focus:border-[#c2410c] focus:outline-none focus:ring-1 focus:ring-[#c2410c]";
 
-const Step = ({ title, photo, alt, children }: { title: string; photo?: string; alt?: string; children: ReactNode }) => (
+const Step = ({ title, photo, alt, shape = "aspect-[3/2]", children }: { title: string; photo?: string; alt?: string; shape?: string; children: ReactNode }) => (
   <section className="animate-fade-up space-y-5">
-    {photo && <img src={`/img/${photo}.jpg`} alt={alt} className="aspect-[3/2] w-full bg-[#e7e5e4] object-cover" />}
+    {photo && <img src={`/img/${photo}.jpg`} alt={alt} className={`${shape} w-full bg-[#e7e5e4] object-cover`} />}
     <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#1c1917]">{title}</h2>
     {children}
   </section>
@@ -174,7 +174,7 @@ export const Volunteers = (): JSX.Element => {
         )}
 
         {step === 0 && (
-          <Step title="Antes do sol nascer, alguém já está servindo" photo="vol-oracao" alt="Participantes de mãos dadas orando na praia durante o Desperta">
+          <Step title="Antes do sol nascer, alguém já está servindo" photo="vol-aerea" shape="aspect-square" alt="Vista aérea do Desperta: a multidão na praia do Campeche ao redor de uma cruz na areia">
             <p>O Desperta é um encontro com Deus ao nascer do sol. Para que ele aconteça, uma equipe passa a madrugada preparando tudo.</p>
             <p>Se você quer fazer parte dela, leia com calma os próximos passos. Leva cerca de 2 minutos.</p>
             <button type="button" className={button} onClick={() => setStep(1)}>
