@@ -370,6 +370,19 @@ export const Volunteers = (): JSX.Element => {
           </Step>
         )}
       </div>
+
+      {step === 4 && (
+        <footer className="relative">
+          <img
+            src="/img/vol-equipe.jpg"
+            alt="Voluntários com a camiseta do Desperta, abraçados dentro da água"
+            loading="lazy"
+            className="w-full bg-[#e7e5e4] sm:h-[640px] sm:object-cover sm:object-[center_62%]"
+          />
+          {/* funde o céu branco da foto com o fundo da página */}
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-white via-white/70 to-transparent" />
+        </footer>
+      )}
     </main>
   );
 };
