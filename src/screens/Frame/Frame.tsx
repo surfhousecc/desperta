@@ -1,5 +1,4 @@
 import React, { useRef } from "react";
-import { Card, CardContent } from "../../components/ui/card";
 import { useToast } from "../../components/ui/toast";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -16,36 +15,87 @@ const desktopGalleryImages = [
 ];
 
 
-const donationTiers = [
+const SHOP_UTM = "utm_source=lp_desperta&utm_medium=referral&utm_campaign=desperta_genesis_2027";
+const storeUrl = `https://shop.surfhouse.cc/?${SHOP_UTM}&utm_content=cta_loja`;
+
+const shopProducts = [
   {
-    name: "Semente",
-    amount: "20",
-    description: "Um pequeno gesto que faz florescer o novo.",
-    icon: "https://mistyrose-partridge-658178.hostingersite.com/wp-content/uploads/2025/11/semente.png",
-    pixCode: "00020126430014BR.GOV.BCB.PIX0121desperta@surfhouse.cc520400005303986540520.005802BR5925SURFHOUSE COMUNIDADE CRIS6013FLORIANOPOLIS62140510DESPERTA206304B67C",
+    name: "Camiseta Desperta Caramelo",
+    price: "R$ 100,00",
+    handle: "camiseta-desperta-caramelo",
+    image: "https://cdn.shopify.com/s/files/1/0833/6870/6301/files/desperta_caramelo_1c74d2c3-7fd7-48ed-a412-53200d54789b.png?v=1791510077",
   },
   {
-    name: "Raiz",
-    amount: "50",
-    description: "Apoie o crescimento e fortaleça o movimento.",
-    icon: "https://mistyrose-partridge-658178.hostingersite.com/wp-content/uploads/2025/11/raiz.png",
-    pixCode: "00020126430014BR.GOV.BCB.PIX0121desperta@surfhouse.cc520400005303986540550.005802BR5925SURFHOUSE COMUNIDADE CRIS6013FLORIANOPOLIS62140510DESPERTA50630458F4",
+    name: "Camiseta Desperta Chumbo",
+    price: "R$ 100,00",
+    handle: "camiseta-desperta",
+    image: "https://cdn.shopify.com/s/files/1/0833/6870/6301/files/desperta_chumbo_22630b0b-b390-4d50-b4d1-6526cec36a3b.png?v=1791510077",
   },
   {
-    name: "Crescimento",
-    amount: "100",
-    description: "Ajude o Desperta a alcançar ainda mais pessoas.",
-    icon: "https://mistyrose-partridge-658178.hostingersite.com/wp-content/uploads/2025/11/crescimento.png",
-    pixCode: "00020126430014BR.GOV.BCB.PIX0121desperta@surfhouse.cc5204000053039865406100.005802BR5925SURFHOUSE COMUNIDADE CRIS6013FLORIANOPOLIS62150511DESPERTA100630454EC",
+    name: "Boné Five Panel Aba Curta Desperta",
+    price: "R$ 100,00",
+    handle: "bone-five-panel-aba-curta-desperta",
+    image: "https://cdn.shopify.com/s/files/1/0833/6870/6301/files/bone_fivepanel_abacurta_preto_DESPERTA.png?v=1790645324",
   },
   {
-    name: "Floresta",
-    amount: "200",
-    description: "Plante generosidade que se multiplica.",
-    icon: "https://mistyrose-partridge-658178.hostingersite.com/wp-content/uploads/2025/11/floresta.png",
-    pixCode: "00020126430014BR.GOV.BCB.PIX0121desperta@surfhouse.cc5204000053039865406200.005802BR5925SURFHOUSE COMUNIDADE CRIS6013FLORIANOPOLIS62150511DESPERTA20063043861",
+    name: "Ecobag 30x40x6 Desperta",
+    price: "R$ 45,00",
+    handle: "ecobag-30x40x6-desperta",
+    image: "https://cdn.shopify.com/s/files/1/0833/6870/6301/files/ecobag_30x40_desperta_8d0cc127-3b3b-4f04-b8ae-ea7812cece6e.png?v=1793816768",
   },
 ];
+
+const productUrl = (handle: string) =>
+  `https://shop.surfhouse.cc/products/${handle}?${SHOP_UTM}&utm_content=${handle}`;
+
+const reminders = [
+  {
+    n: "01",
+    title: "Evento gratuito",
+    text: "Não é necessário se inscrever.",
+  },
+  {
+    n: "02",
+    title: "De sábado para domingo",
+    text: "Início às 4h da madrugada de domingo, 24 de janeiro.",
+  },
+  {
+    n: "03",
+    title: "Praia do Campeche",
+    text: "Acesso exclusivo pela Av. Pequeno Príncipe, à direita.",
+  },
+  {
+    n: "04",
+    title: "Aproximadamente 3 horas",
+    text: "De louvor e adoração ao nascer do sol.",
+  },
+  {
+    n: "05",
+    title: "Se possível, vá de Uber",
+    text: "O local tem poucos lugares para estacionar.",
+  },
+  {
+    n: "06",
+    title: "Traga a sua canga",
+    text: "É a melhor forma de não bloquear a visão de ninguém. Cadeiras ficam no fundo do evento.",
+  },
+];
+
+const SunriseMark = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 120 88" className={className} aria-hidden="true">
+    <path d="M8 58a52 52 0 0 1 104 0h-16a36 36 0 0 0-72 0H8Z" fill="#F4A24A" />
+    <path d="M26 58a34 34 0 0 1 68 0H78a18 18 0 0 0-36 0H26Z" fill="#F6B13A" />
+    <path d="M44 58a16 16 0 0 1 32 0h-10a6 6 0 0 0-12 0H44Z" fill="#F8D36A" />
+    <circle cx="60" cy="58" r="6.5" fill="#FFF8E8" />
+    <path
+      d="M6 72c8 5 14-5 24 0s16-5 24 0 16-5 24 0 16-5 24 0 14-5 16 0"
+      fill="none"
+      stroke="#E8832A"
+      strokeWidth="4"
+      strokeLinecap="round"
+    />
+  </svg>
+);
 
 export const Frame = (): JSX.Element => {
   const { showToast } = useToast();
@@ -73,48 +123,43 @@ export const Frame = (): JSX.Element => {
     }
   };
 
-  const handleDonationClick = (pixCode: string) => {
-    navigator.clipboard.writeText(pixCode);
-    showToast("Código PIX copiado. Acesse seu banco para efetivar o pagamento.");
-  };
-
-  const handleCustomAmountClick = () => {
-    navigator.clipboard.writeText("desperta@surfhouse.cc");
-    showToast("O e-mail desperta@surfhouse.cc acaba de ser copiado para sua área de transferência. Acesse seu banco e participe oferecendo o seu melhor 💛");
-  };
-
   const handleSaveToCalendar = () => {
     const event = {
-      title: "Acordar cedo para ir ao DESPERTA ☀️",
-      start: new Date("2027-01-24T04:30:00"),
-      end: new Date("2027-01-24T07:30:00"),
-      location: "Av. Pequeno Príncipe 3348, Florianópolis SC, Brazil",
-      details: "Um Encontro com Deus ao Nascer do Sol"
+      title: "DESPERTA GÊNESIS ☀️",
+      location: "Av. Pequeno Príncipe, Praia do Campeche, Florianópolis - SC",
+      details: "Louvor e adoração ao nascer do sol. Evento gratuito, sem inscrição. Acesso exclusivo pela Av. Pequeno Príncipe, à direita. A partir das 4h.",
     };
 
-    const formatDateForICS = (date: Date) => {
-      return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-    };
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
 
     const icsContent = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//DESPERTA//Event//EN',
-      'CALSCALE:GREGORIAN',
-      'METHOD:PUBLISH',
-      'BEGIN:VEVENT',
-      `DTSTART:${formatDateForICS(event.start)}`,
-      `DTEND:${formatDateForICS(event.end)}`,
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//DESPERTA//Genesis//PT",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VTIMEZONE",
+      "TZID:America/Sao_Paulo",
+      "BEGIN:STANDARD",
+      "DTSTART:19700101T000000",
+      "TZOFFSETFROM:-0300",
+      "TZOFFSETTO:-0300",
+      "TZNAME:BRT",
+      "END:STANDARD",
+      "END:VTIMEZONE",
+      "BEGIN:VEVENT",
+      "DTSTART;TZID=America/Sao_Paulo:20270124T040000",
+      "DTEND;TZID=America/Sao_Paulo:20270124T070000",
       `SUMMARY:${event.title}`,
       `LOCATION:${event.location}`,
       `DESCRIPTION:${event.details}`,
-      `UID:${Date.now()}@desperta.com`,
-      `DTSTAMP:${formatDateForICS(new Date())}`,
-      'STATUS:CONFIRMED',
-      'SEQUENCE:0',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
+      "UID:desperta-genesis-2027@desperta.surfhouse.cc",
+      `DTSTAMP:${stamp}`,
+      "STATUS:CONFIRMED",
+      "SEQUENCE:0",
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
 
     const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
     const url = window.URL.createObjectURL(blob);
@@ -155,8 +200,27 @@ export const Frame = (): JSX.Element => {
     }
   };
 
+  const editionHeading = (align: "center" | "left") => (
+    <div className={align === "center" ? "text-center mb-8 md:hidden" : "hidden md:block text-left mb-6"}>
+      <p className="[font-family:'Raleway',Helvetica] text-xs md:text-sm font-medium uppercase tracking-[0.28em] text-[#c56a1a] mb-2">
+        Bem-vindo(a) ao
+      </p>
+      <h1 className="[font-family:'Raleway',Helvetica] font-medium text-[#6d4c30] text-4xl md:text-6xl leading-tight">
+        Desperta Gênesis
+      </h1>
+      <p className="[font-family:'Raleway',Helvetica] font-medium text-[#6d4c30] text-sm md:text-xl tracking-wide mt-3">
+        <span className="block md:inline">24 JAN 2027 · A PARTIR DAS 4H</span>
+        <span className="hidden md:inline"> · </span>
+        <span className="block md:inline">PRAIA DO CAMPECHE</span>
+      </p>
+      <p className="[font-family:'Raleway',Helvetica] text-[#8e5013] text-sm md:text-base mt-2">
+        De sábado para domingo, 24 de janeiro de 2027, às 4h
+      </p>
+    </div>
+  );
+
   return (
-    <div className="relative w-full bg-[#fffbf6]">
+    <div className="relative w-full bg-[#fffbf6] scroll-smooth">
       <header className="relative w-full">
         <img
           className="w-full h-auto object-cover md:hidden"
@@ -170,29 +234,47 @@ export const Frame = (): JSX.Element => {
         />
       </header>
 
-      <section className="relative py-8 md:py-12 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-8 md:hidden">
-            <div className="[font-family:'Raleway',Helvetica] font-medium text-[#6d4c30] mb-1">
-              <span className="text-4xl">Bem-vindo(a)</span>
-              <span className="text-3xl"> ao Desperta</span>
-            </div>
-            <div className="[font-family:'Raleway',Helvetica] font-small text-[#6d4c30] text-2xl">
-              24 JAN 2027 - PRAIA DO CAMPECHE
-            </div>
+      <nav
+        aria-label="Nesta página"
+        className="sticky top-0 z-40 border-b border-[#eadcc8] bg-[#fffbf6]/95 backdrop-blur-sm"
+      >
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+          <a
+            href="#encontro"
+            className="[font-family:'Raleway',Helvetica] text-xs md:text-sm font-medium tracking-[0.2em] text-[#6d4c30]"
+          >
+            DESPERTA
+          </a>
+          <div className="flex items-center gap-3 md:gap-6">
+            <a
+              href="#lembrar"
+              className="[font-family:'Raleway',Helvetica] text-xs md:text-sm text-[#6d4c30] hover:text-[#8e5013]"
+            >
+              Antes de ir
+            </a>
+            <a
+              href="#como-chegar"
+              className="[font-family:'Raleway',Helvetica] text-xs md:text-sm text-[#6d4c30] hover:text-[#8e5013]"
+            >
+              Como chegar
+            </a>
+            <a
+              href="#loja"
+              className="[font-family:'Raleway',Helvetica] rounded-full bg-[#8e5013] px-4 py-2 text-xs md:text-sm font-medium text-white hover:bg-[#6d4c30]"
+            >
+              Loja
+            </a>
           </div>
+        </div>
+      </nav>
+
+      <section id="encontro" className="relative scroll-mt-16 py-8 md:py-12 px-4">
+        <div className="max-w-6xl mx-auto">
+          {editionHeading("center")}
 
           <div className="md:grid md:grid-cols-2 md:gap-8 md:items-center">
             <div className="space-y-3 md:space-y-4 [font-family:'Raleway',Helvetica] text-[#513b2d] text-sm md:text-xl leading-relaxed text-left mb-8 md:mb-0 px-2">
-              <div className="hidden md:block text-left mb-6">
-                <div className="[font-family:'Raleway',Helvetica] font-medium text-[#6d4c30] mb-2">
-                  <span className="text-6xl">Bem-vindo(a)</span>
-                  <span className="text-5xl"> ao Desperta</span>
-                </div>
-                <div className="[font-family:'Raleway',Helvetica] font-small text-[#6d4c30] text-3xl">
-                 24 JAN 2027 - PRAIA DO CAMPECHE
-                </div>
-              </div>
+              {editionHeading("left")}
               <p>
                 O <span className="font-bold italic">Desperta</span> é um convite para
                 ir além da rotina — um momento de pausa, silêncio e reconexão
@@ -242,94 +324,45 @@ export const Frame = (): JSX.Element => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="max-w-4xl mx-auto mt-12 px-4">
-            <div className="text-center mb-8">
-              <h3 className="[font-family:'Raleway',Helvetica] font-medium text-[#6d4c30] text-2xl md:text-4xl mb-2">
-                Pagar com Cartão de Crédito
-              </h3>
-              <p className="[font-family:'Raleway',Helvetica] text-[#8e5013] text-sm md:text-lg">
-                Escolha uma das opções abaixo para contribuir com segurança
-              </p>
-            </div>
+      <section id="lembrar" className="relative scroll-mt-16 bg-white py-10 md:py-16 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8 md:mb-10">
+            <p className="[font-family:'Raleway',Helvetica] text-xs md:text-sm font-medium uppercase tracking-[0.28em] text-[#c56a1a] mb-3">
+              Desperta Gênesis
+            </p>
+            <h2 className="[font-family:'Raleway',Helvetica] font-medium text-[#6d4c30] text-3xl md:text-5xl">
+              Importante lembrar
+            </h2>
+            <p className="[font-family:'Raleway',Helvetica] text-[#513b2d] text-sm md:text-lg mt-3 max-w-2xl mx-auto">
+              Um encontro gratuito, ao ar livre, de sábado para domingo. Chegue com calma e de coração aberto.
+            </p>
+          </div>
 
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-              <a
-                href="https://surfhouse.mycartpanda.com/checkout/208756264:1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block"
-              >
-                <Card className="border-none bg-[#f5ddb8] hover:bg-[#f5d4a5] transition-colors shadow-lg h-full">
-                  <CardContent className="p-4 md:p-6 text-center flex flex-col justify-center h-full">
-                    <h4 className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] text-lg md:text-xl mb-2">
-                      Semente
-                    </h4>
-                    <div className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] mb-2">
-                      <span className="text-base">R$ </span>
-                      <span className="text-2xl md:text-3xl">20</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              </a>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            {reminders.map((item) => (
+              <article key={item.n} className="rounded-2xl bg-[#fffbf6] px-5 py-5 md:px-6 md:py-6 shadow-sm">
+                <p className="[font-family:'Raleway',Helvetica] text-sm font-medium text-[#c56a1a] mb-2">{item.n}</p>
+                <h3 className="[font-family:'Raleway',Helvetica] font-medium text-[#6d4c30] text-lg md:text-xl mb-1">
+                  {item.title}
+                </h3>
+                <p className="[font-family:'Raleway',Helvetica] text-[#513b2d] text-sm md:text-base leading-relaxed">
+                  {item.text}
+                </p>
+              </article>
+            ))}
+          </div>
 
-              <a
-                href="https://surfhouse.mycartpanda.com/checkout/208756261:1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block"
-              >
-                <Card className="border-none bg-[#f5ddb8] hover:bg-[#f5d4a5] transition-colors shadow-lg h-full">
-                  <CardContent className="p-4 md:p-6 text-center flex flex-col justify-center h-full">
-                    <h4 className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] text-lg md:text-xl mb-2">
-                      Raiz
-                    </h4>
-                    <div className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] mb-2">
-                      <span className="text-base">R$ </span>
-                      <span className="text-2xl md:text-3xl">50</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              </a>
-
-              <a
-                href="https://surfhouse.mycartpanda.com/checkout/208756262:1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block"
-              >
-                <Card className="border-none bg-[#f5ddb8] hover:bg-[#f5d4a5] transition-colors shadow-lg h-full">
-                  <CardContent className="p-4 md:p-6 text-center flex flex-col justify-center h-full">
-                    <h4 className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] text-lg md:text-xl mb-2">
-                      Floresta
-                    </h4>
-                    <div className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] mb-2">
-                      <span className="text-base">R$ </span>
-                      <span className="text-2xl md:text-3xl">100</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              </a>
-
-              <a
-                href="https://surfhouse.mycartpanda.com/checkout/208756263:1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block"
-              >
-                <Card className="border-none bg-[#f5ddb8] hover:bg-[#f5d4a5] transition-colors shadow-lg h-full">
-                  <CardContent className="p-4 md:p-6 text-center flex flex-col justify-center h-full">
-                    <h4 className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] text-lg md:text-xl mb-2">
-                      Crescimento
-                    </h4>
-                    <div className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] mb-2">
-                      <span className="text-base">R$ </span>
-                      <span className="text-2xl md:text-3xl">200</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              </a>
-            </div>
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={handleSaveToCalendar}
+              className="[font-family:'Raleway',Helvetica] rounded-full border border-[#8e5013] px-6 py-3 text-sm md:text-base font-medium text-[#8e5013] hover:bg-[#8e5013] hover:text-white transition-colors"
+            >
+              Salvar na agenda · 24 jan, 4h
+            </button>
           </div>
         </div>
       </section>
@@ -580,202 +613,116 @@ export const Frame = (): JSX.Element => {
         </div>
       </section>
 
-      <section className="relative py-8 md:py-12 px-4 bg-[#e8dcc8]">
+      <section id="como-chegar" className="relative scroll-mt-16 py-10 md:py-16 px-4 bg-[#e8dcc8]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-6 md:mb-8">
-            <h2 className="[font-family:'Raleway',Helvetica] font-normal text-[#6d4c30] text-base md:text-4xl mb-4 px-4">
-              Av. Pequeno Príncipe, 3348<br />
-              (Acesso Principal)
+            <p className="[font-family:'Raleway',Helvetica] text-xs md:text-sm font-medium uppercase tracking-[0.28em] text-[#8e5013] mb-3">
+              Como chegar
+            </p>
+            <h2 className="[font-family:'Raleway',Helvetica] font-medium text-[#6d4c30] text-2xl md:text-4xl mb-2 px-4">
+              Acesso exclusivo pela<br />
+              Av. Pequeno Príncipe
             </h2>
-            <div className="md:grid md:grid-cols-2 md:gap-6 md:items-start">
+            <p className="[font-family:'Raleway',Helvetica] text-[#513b2d] text-sm md:text-lg mb-6">
+              à direita · Praia do Campeche · Florianópolis
+            </p>
+            <div className="max-w-xl mx-auto">
               <img
-                className="w-full h-auto rounded-lg mb-4 md:mb-0"
-                alt="Location map illustration"
+                className="w-full h-auto rounded-2xl shadow-md"
+                alt="Mapa ilustrado: acesso exclusivo pela Av. Pequeno Príncipe, à direita, até a Praia do Campeche"
                 src="/Captura_de_tela_2026-03-10_100355.png"
               />
-              <div className="w-full h-[300px] md:h-full md:min-h-[450px] rounded-lg overflow-hidden shadow-lg">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3537.387!2d-48.4821725!3d-27.5768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95283e1c8e3e3e3d%3A0x0!2sAv.%20Pequeno%20Pr%C3%ADncipe%2C%203348%20-%20Florianópolis%2C%20SC!5e0!3m2!1spt-BR!2sbr!4v1234567890"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen={true}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Google Maps - Av. Pequeno Príncipe, 3348"
-                />
-              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Av.+Pequeno+Pr%C3%ADncipe+3348,+Campeche,+Florian%C3%B3polis"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="[font-family:'Raleway',Helvetica] mt-6 inline-flex items-center justify-center rounded-full border border-[#8e5013] bg-white px-6 py-3 text-sm md:text-base font-medium text-[#8e5013] hover:bg-[#8e5013] hover:text-white transition-colors"
+              >
+                Abrir no Google Maps
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="relative py-10 md:py-16 px-4">
+      <section id="loja" className="relative scroll-mt-16 bg-white py-12 md:py-20 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="[font-family:'Raleway',Helvetica] font-normal text-[#6d4c30] text-2xl md:text-4xl text-center mb-6 md:mb-8">
-            Semeie no Desperta
-          </h2>
-
-          <div className="max-w-4xl mx-auto mb-8 px-4">
-            <div className="bg-[#f5ddb8] rounded-lg p-4 md:p-6 shadow-lg">
-              <div className="flex justify-between items-center mb-3">
-                <div className="text-left">
-                  <p className="[font-family:'Raleway',Helvetica] text-[#513b2d] text-xs md:text-sm mb-1">Arrecadado</p>
-                  <p className="[font-family:'Raleway',Helvetica] font-bold text-[#6d4c30] text-lg md:text-2xl">R$ 21.488,57</p>
-                </div>
-                <div className="text-right">
-                  <p className="[font-family:'Raleway',Helvetica] text-[#513b2d] text-xs md:text-sm mb-1">Meta até 21/03</p>
-                  <p className="[font-family:'Raleway',Helvetica] font-bold text-[#6d4c30] text-lg md:text-2xl">R$ 42.000,00</p>
-                </div>
-              </div>
-              <div className="relative w-full h-4 bg-white rounded-full overflow-hidden shadow-inner">
-                <div
-                  className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#8e5013] to-[#6d4c30] rounded-full transition-all duration-1000 ease-out"
-                  style={{ width: '51.16%' }}
-                >
-                  <div className="absolute inset-0 bg-white opacity-20 animate-pulse"></div>
-                </div>
-              </div>
-              <div className="mt-2 text-center">
-                <p className="[font-family:'Raleway',Helvetica] text-[#8e5013] text-xs md:text-sm font-medium">
-                  51% alcançado - Faltam R$ 20.511,43 para a meta
-                </p>
-              </div>
-            </div>
+          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
+            <SunriseMark className="mx-auto mb-4 h-14 w-20" />
+            <p className="[font-family:'Raleway',Helvetica] text-xs md:text-sm font-medium uppercase tracking-[0.28em] text-[#c56a1a] mb-3">
+              Surf Shop House
+            </p>
+            <h2 className="[font-family:'Raleway',Helvetica] font-medium text-[#6d4c30] text-3xl md:text-5xl leading-tight">
+              Vista a Coleção Desperta
+            </h2>
+            <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-[#f8d36a] via-[#f4a24a] to-[#e8832a]" />
+            <p className="[font-family:'Raleway',Helvetica] text-[#513b2d] text-sm md:text-lg leading-relaxed mt-5">
+              A loja da Surf House separou camisetas, bonés e a ecobag do Desperta para você levar o movimento no corpo. Escolha a sua peça, chegue no Gênesis com a gente e deixe o nascer do sol continuar no dia a dia.
+            </p>
           </div>
 
-          <div className="max-w-3xl mx-auto mb-8 md:mb-12 space-y-4 [font-family:'Raleway',Helvetica] text-[#513b2d] text-sm md:text-2xl text-left px-4">
-            <p>O Desperta acontece de forma gratuita e segue crescendo graças à contribuição voluntária de quem faz parte desse movimento.</p>
-            <p>Sua contribuição ajuda a proporcionar a melhor experiência possível a todos que participam.</p>
-            <p>Toque nos botões abaixo para copiar o código <b>Copia e Cola do PIX:</b></p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-6 mb-4 md:hidden">
-            {donationTiers.map((tier, index) => (
-              <div key={index} className="relative">
-                <Card
-                  className="border-none bg-[#f5ddb8] hover:bg-[#f5d4a5] transition-colors cursor-pointer shadow-lg"
-                  onClick={() => handleDonationClick(tier.pixCode)}
-                >
-                  <CardContent className="p-4 text-center">
-                    <img
-                      className="w-12 h-auto mb-2 mx-auto"
-                      alt={`${tier.name} icon`}
-                      src={tier.icon}
-                    />
-                    <h3 className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] text-lg mb-1">
-                      {tier.name}
-                    </h3>
-                    <div className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] mb-2">
-                      <span className="text-base">R$ </span>
-                      <span className="text-2xl">{tier.amount}</span>
-                    </div>
-                  </CardContent>
-                </Card>
-                <p className="[font-family:'Raleway',Helvetica] font-normal italic text-[#8e5013] text-xs text-center mt-2 px-2">
-                  {tier.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="hidden md:grid md:grid-cols-5 md:gap-8 max-w-7xl mx-auto mb-8">
-            {donationTiers.map((tier, index) => (
-              <div key={index} className="relative">
-                <Card
-                  className="border-none bg-[#f5ddb8] hover:bg-[#f5d4a5] transition-colors cursor-pointer shadow-lg"
-                  onClick={() => handleDonationClick(tier.pixCode)}
-                >
-                  <CardContent className="p-6 text-center">
-                    <img
-                      className="w-16 h-auto mb-4 mx-auto"
-                      alt={`${tier.name} icon`}
-                      src={tier.icon}
-                    />
-                    <h3 className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] text-3xl mb-2">
-                      {tier.name}
-                    </h3>
-                    <div className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] mb-4">
-                      <span className="text-2xl">R$ </span>
-                      <span className="text-5xl">{tier.amount}</span>
-                    </div>
-                  </CardContent>
-                </Card>
-                <p className="[font-family:'Raleway',Helvetica] font-normal italic text-[#8e5013] text-base text-center mt-3 px-2">
-                  {tier.description}
-                </p>
-              </div>
-            ))}
-            <div>
-              <Card className="border-none bg-[#f5ddb8] hover:bg-[#f5d4a5] transition-colors cursor-pointer shadow-lg" onClick={handleCustomAmountClick}>
-                <CardContent className="p-6 text-center">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {shopProducts.map((product) => (
+              <a
+                key={product.handle}
+                href={productUrl(product.handle)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#ead9c4] bg-[#fffbf6] shadow-sm transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e5013]"
+              >
+                <div className="aspect-square overflow-hidden bg-white">
                   <img
-                    className="w-16 h-auto mb-4 mx-auto"
-                    alt="Custom amount icon"
-                    src="/vector-26.svg"
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    className="h-full w-full object-contain p-3 md:p-5 transition-transform duration-300 group-hover:scale-[1.04]"
                   />
-                  <h3 className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] text-3xl">
-                    Escolher outro valor
+                </div>
+                <div className="flex flex-1 flex-col px-3 py-4 md:px-4 md:py-5">
+                  <h3 className="[font-family:'Raleway',Helvetica] font-medium text-[#6d4c30] text-sm md:text-base leading-snug">
+                    {product.name}
                   </h3>
-                </CardContent>
-              </Card>
-            </div>
+                  <p className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] text-base md:text-lg mt-2">
+                    {product.price}
+                  </p>
+                  <span className="[font-family:'Raleway',Helvetica] mt-auto pt-3 text-xs md:text-sm text-[#c56a1a]">
+                    Ver na loja
+                  </span>
+                </div>
+              </a>
+            ))}
           </div>
 
-          <div className="grid grid-cols-2 gap-6 max-w-4xl mx-auto md:hidden">
-            <Card className="border-none bg-[#f5ddb8] hover:bg-[#f5d4a5] transition-colors cursor-pointer shadow-lg" onClick={handleCustomAmountClick}>
-              <CardContent className="p-4 text-center">
-                <img
-                  className="w-12 h-auto mb-2 mx-auto"
-                  alt="Custom amount icon"
-                  src="/vector-26.svg"
-                />
-                <h3 className="[font-family:'Raleway',Helvetica] font-medium text-[#8e5013] text-lg">
-                  Escolher outro valor
-                </h3>
-              </CardContent>
-            </Card>
-
-            <div className="text-center flex flex-col items-center justify-center h-full">
-              <div className="[font-family:'Raleway',Helvetica] font-normal italic text-[#513b2d] text-sm space-y-1 mb-3">
-                <p>Cada semente conta.</p>
-                <p>Obrigado por fazer parte</p>
-                <p>dessa jornada!</p>
-              </div>
-              <div className="flex gap-2">
-                <span className="text-2xl">💛</span>
-                <span className="text-2xl">💛</span>
-                <span className="text-2xl">💛</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="hidden md:block text-center mt-8">
-            <div className="[font-family:'Raleway',Helvetica] font-normal italic text-[#513b2d] text-xl space-y-1 mb-3">
-              <p>Cada semente conta.</p>
-              <p>Obrigado por fazer parte dessa jornada!</p>
-            </div>
-            <div className="flex gap-2 justify-center">
-              <span className="text-3xl">💛</span>
-              <span className="text-3xl">💛</span>
-              <span className="text-3xl">💛</span>
-            </div>
+          <div className="mt-10 md:mt-14 text-center">
+            <a
+              href={storeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="[font-family:'Raleway',Helvetica] inline-flex items-center justify-center rounded-full bg-[#8e5013] px-8 py-4 text-base md:text-lg font-medium text-white shadow-md transition-colors hover:bg-[#6d4c30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d4c30]"
+            >
+              Visitar a Surf Shop House
+            </a>
           </div>
         </div>
       </section>
 
-      <footer className="relative py-0">
-        <div className="w-full">
-          <img
-            className="w-full h-auto md:hidden"
-            alt="SurfHouse Comunidade Cristã - ©2025 Todos os direitos reservados"
-            src="https://mistyrose-partridge-658178.hostingersite.com/wp-content/uploads/2025/11/bottom_mobile.png"
-          />
-          <img
-            className="hidden md:block w-full h-auto"
-            alt="SurfHouse Comunidade Cristã - ©2025 Todos os direitos reservados"
-            src="https://mistyrose-partridge-658178.hostingersite.com/wp-content/uploads/2025/11/bottom_desktop.png"
-          />
+      <footer className="bg-[#f3d7b0] text-[#6d4c30]">
+        <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-12 text-center md:py-14">
+          <SunriseMark className="mb-4 h-12 w-16" />
+          <p className="[font-family:'Raleway',Helvetica] text-lg md:text-xl font-medium tracking-[0.16em]">
+            SURF HOUSE
+          </p>
+          <p className="[font-family:'Raleway',Helvetica] mt-1 text-xs font-medium uppercase tracking-[0.22em]">
+            Comunidade Cristã
+          </p>
+          <p className="[font-family:'Raleway',Helvetica] mt-5 max-w-xl text-sm md:text-base leading-relaxed">
+            O Desperta é uma iniciativa da Surf House Comunidade Cristã.
+            <br />
+            Venha nos conhecer — R. Jardim dos Eucaliptos, 36 · Campeche, Florianópolis.
+          </p>
+          <p className="[font-family:'Raleway',Helvetica] mt-6 text-sm">
+            © {new Date().getFullYear()} Surf House Comunidade Cristã. Todos os direitos reservados.
+          </p>
         </div>
       </footer>
     </div>
