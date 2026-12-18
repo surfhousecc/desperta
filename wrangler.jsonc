@@ -1,0 +1,12 @@
+{
+  // Same settings as the production Workers Builds deploy command:
+  // npx wrangler deploy --assets=./dist --name=desperta --compatibility-date=2026-10-01
+  "name": "desperta",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  // Preview builds on this repo run `npx wrangler preview`, which requires this block.
+  // It does not change the production deploy.
+  "previews": {}
+}
